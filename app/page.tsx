@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdPlLD97UIUJbJ0_Z-AtyozWGgs-Gc5PqjAQBHhkltXtwM9mQ/viewform?usp=publish-editor";
@@ -10,19 +10,8 @@ export default function Home() {
   const symCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const heroCenterRef = useRef<HTMLDivElement | null>(null);
   const [anomaly, setAnomaly] = useState(false);
-  const [email, setEmail] = useState("");
   const [logoSrc, setLogoSrc] = useState("/logo.png");
   const [footerLogoSrc, setFooterLogoSrc] = useState("/logo.png");
-
-  function handleWaitlistSubmit(e: FormEvent) {
-    e.preventDefault();
-    const url = new URL(GOOGLE_FORM_URL);
-    if (email.trim()) {
-      url.searchParams.set("emailAddress", email.trim());
-    }
-    window.open(url.toString(), "_blank", "noopener,noreferrer");
-    setEmail("");
-  }
 
   useEffect(() => {
     const canvas = ditherCanvasRef.current;
@@ -297,15 +286,16 @@ export default function Home() {
             Non-contact thermal breast screening. Zero touch. Zero radiation.
           </p>
 
-          <form className="waitlist-form" onSubmit={handleWaitlistSubmit}>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email (optional)"
-            />
-            <button type="submit">Book Screening</button>
-          </form>
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <a
+              href={GOOGLE_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill-btn"
+            >
+              Book Screening
+            </a>
+          </div>
         </div>
 
         <div className="hero-scroll">
