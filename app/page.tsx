@@ -302,8 +302,7 @@ export default function Home() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email"
-              required
+              placeholder="Enter your email (optional)"
             />
             <button type="submit">Book Screening</button>
           </form>
