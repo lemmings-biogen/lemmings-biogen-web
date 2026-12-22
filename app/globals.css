@@ -132,12 +132,12 @@ body {
 
 .hero-center h1 {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(3.6rem, 6.9vw, 6.3rem);
+  font-size: clamp(4.2rem, 8.8vw, 7.6rem);
   font-weight: 500;
   letter-spacing: -0.03em;
-  line-height: 1.03;
+  line-height: 1.02;
   color: var(--white);
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .hero-sub {
@@ -534,6 +534,10 @@ body {
   .footer-brand img {
     height: 88px;
     transform: scale(1.45);
+  }
+
+  .hero-center h1 {
+    font-size: clamp(3rem, 11vw, 4.4rem);
   }
 
   .container {

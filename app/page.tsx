@@ -374,28 +374,29 @@ export default function Home() {
           <div className="platform-grid">
             <div>
               <div className="stage-block" data-scrub="true">
-                <div className="stage-num">Stage 01 · For Individuals</div>
-                <h3>Non-Contact Thermal Screening</h3>
+                <div className="stage-num">STAGE 01 · FOR THE MASSES</div>
+                <h3>Non-Contact Thermal Pre-Screening</h3>
                 <p>
-                  A painless, radiation-free thermal scan compares left-vs-right
-                  symmetry so you can book and act early.
+                  A painless, radiation-free infrared scan compares left-vs-right
+                  thermal symmetry to flag early risk signals before a lump is
+                  felt.
                 </p>
               </div>
               <div className="stage-block" data-scrub="true">
-                <div className="stage-num">Stage 02 · Direct Access</div>
-                <h3>Individual Care Follow-Through</h3>
+                <div className="stage-num">STAGE 02 · FOR POSITIVE SIGNALS</div>
+                <h3>AI Mammography Second Opinion</h3>
                 <p>
-                  Built directly for individuals seeking thermal screening without
-                  extra clinic or research steps.
+                  Our second trained model reviews the follow-up mammogram
+                  alongside the clinician to reduce missed diagnoses.
                 </p>
               </div>
-              <p className="boundary-line">Direct screening for individuals.</p>
+              <p className="boundary-line">We screen. Doctors diagnose.</p>
             </div>
 
             <div className="symmetry-panel reveal-block">
               <div className="symmetry-top">
                 <span className="symmetry-label">
-                  Thermal Symmetry · Live Preview
+                  Thermal Symmetry · Illustrative Model
                 </span>
                 <div className="toggle-group">
                   <button
@@ -443,8 +444,9 @@ export default function Home() {
                 alt="Lemmings Biogen"
               />
               <p>
-                Direct non-contact thermal breast screening designed for
-                individuals across India.
+                Pre-clinical thermal AI breast screening. Currently in research
+                and prototype testing—not yet certified as a standalone clinical
+                diagnostic device.
               </p>
             </div>
             <div className="footer-cols">
@@ -470,14 +472,14 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Book Screening
+                  Join Waitlist
                 </a>
               </div>
             </div>
           </div>
           <div className="footer-bottom">
             <span>© 2026 Lemmings Biogen. All rights reserved.</span>
-            <span>Built in India · Direct screening for individuals.</span>
+            <span>We screen. Doctors diagnose.</span>
           </div>
         </div>
       </footer>
