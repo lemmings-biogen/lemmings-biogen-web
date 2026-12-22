@@ -132,7 +132,7 @@ body {
 
 .hero-center h1 {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(3.3rem, 6.5vw, 5.9rem);
+  font-size: clamp(3.6rem, 6.9vw, 6.3rem);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.03;
