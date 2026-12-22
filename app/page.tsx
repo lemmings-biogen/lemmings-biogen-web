@@ -292,7 +292,7 @@ export default function Home() {
         </header>
 
         <div className="hero-center" ref={heroCenterRef}>
-          <h1>Catch cancer at stage zero.</h1>
+          <h1 className="hero-title">Catch cancer at stage zero.</h1>
           <p className="hero-sub">
             Non-contact thermal breast screening. Zero touch. Zero radiation.
           </p>
