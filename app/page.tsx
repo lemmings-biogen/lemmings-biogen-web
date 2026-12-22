@@ -292,16 +292,8 @@ export default function Home() {
         </header>
 
         <div className="hero-center" ref={heroCenterRef}>
-          <h1
-            className="hero-title"
-            style={{ fontSize: "clamp(2rem, 3.8vw, 3.25rem)", lineHeight: 1.08 }}
-          >
-            Catch cancer at stage zero.
-          </h1>
-          <p
-            className="hero-sub"
-            style={{ fontSize: "clamp(0.9rem, 1.3vw, 1.1rem)", lineHeight: 1.45 }}
-          >
+          <h1 className="hero-title">Catch cancer at stage zero.</h1>
+          <p className="hero-sub">
             Non-contact thermal breast screening. Zero touch. Zero radiation.
           </p>
 
@@ -338,11 +330,7 @@ export default function Home() {
       <main className="monograph" id="platform">
         <div className="container">
           <div className="section-kicker">The Peltier · Direct Screening</div>
-          <h2
-            className="thesis-headline"
-            data-scrub="true"
-            style={{ fontSize: "clamp(1.45rem, 2.5vw, 2.2rem)", lineHeight: 1.2 }}
-          >
+          <h2 className="thesis-headline" data-scrub="true">
             Human eyes may miss. Technology must not. We are building screening
             women can <em>say yes to</em>.
           </h2>
