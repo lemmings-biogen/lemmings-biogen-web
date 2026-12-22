@@ -25,7 +25,7 @@ html {
 
 body {
   overflow-x: clip;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 /* ================= STICKY CURTAIN HERO ================= */
@@ -61,9 +61,9 @@ body {
   pointer-events: none;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.14) 68%,
-    rgba(0, 0, 0, 0.42) 100%
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.16) 68%,
+    rgba(0, 0, 0, 0.45) 100%
   );
 }
 
@@ -73,7 +73,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 32px;
+  padding: 18px 32px;
 }
 
 .brand-link {
@@ -85,12 +85,12 @@ body {
 
 .brand-logo,
 .footer-brand img {
-  height: 112px;
+  height: 76px;
   width: auto;
   max-width: none;
   object-fit: contain;
   display: block;
-  transform: scale(1.65);
+  transform: scale(1.25);
   transform-origin: left center;
   mix-blend-mode: screen;
 }
@@ -99,13 +99,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 32px;
+  padding: 10px 24px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.78);
   background: rgba(0, 0, 0, 0.45);
   color: var(--white);
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -125,36 +125,46 @@ body {
   z-index: 2;
   text-align: center;
   padding: 0 24px;
-  max-width: 1180px;
+  max-width: 1040px;
   margin: 0 auto;
   will-change: transform, opacity;
 }
 
-.hero-center h1 {
+/* FIX 1: Prevents "zero" wrapping/clipping at bottom of hero */
+.hero-center h1,
+.hero-title {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(3.8rem, 7.2vw, 6.6rem);
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.03;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
   color: var(--white);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 900px) {
+  .hero-center h1,
+  .hero-title {
+    white-space: nowrap;
+  }
 }
 
 .hero-sub {
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-size: clamp(0.98rem, 1.4vw, 1.2rem);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 26px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 22px;
 }
 
 .coming-soon {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--white);
-  margin-bottom: 26px;
+  margin-bottom: 20px;
 }
 
 .coming-dots::after {
@@ -177,8 +187,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px;
-  width: min(600px, 94vw);
+  padding: 6px;
+  width: min(540px, 94vw);
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.36);
   background: rgba(0, 0, 0, 0.62);
@@ -194,8 +204,8 @@ body {
   outline: none;
   color: var(--white);
   font-family: inherit;
-  font-size: 1.08rem;
-  padding: 14px 24px;
+  font-size: 0.96rem;
+  padding: 11px 18px;
 }
 
 .waitlist-form input::placeholder {
@@ -208,11 +218,11 @@ body {
   background: var(--white);
   color: var(--black);
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 14px 28px;
+  padding: 11px 22px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -223,7 +233,7 @@ body {
   z-index: 2;
   display: flex;
   justify-content: center;
-  padding-bottom: 24px;
+  padding-bottom: 20px;
 }
 
 .scroll-link {
@@ -242,9 +252,10 @@ body {
   box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
 }
 
+/* FIX 2: Stronger unlit contrast so muted/scrubbed words aren't washed out */
 .scrub-word {
   display: inline-block;
-  opacity: 0.14;
+  opacity: 0.34;
   transition: opacity 0.18s linear;
   will-change: opacity;
 }
@@ -255,9 +266,9 @@ body {
 
 .reveal-block {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-block.in-view {
@@ -265,32 +276,32 @@ body {
   transform: translateY(0);
 }
 
-/* Low side margins so content stretches closer to the viewport edges */
 .container {
-  max-width: 1380px;
-  width: 94%;
+  max-width: 1280px;
+  width: 92%;
   margin: 0 auto;
-  padding: 76px 16px 92px;
+  padding: 64px 16px 76px;
 }
 
 .section-kicker {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
+/* FIX 3: Scaled down from 4.75rem so monograph fits with breathing room */
 .thesis-headline {
   font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
-  font-size: clamp(2.9rem, 5.2vw, 4.75rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
   font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 1120px;
+  max-width: 980px;
 }
 
 .thesis-headline em {
@@ -303,46 +314,46 @@ body {
   grid-template-columns: 1fr 1fr 1.25fr;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  margin-top: 52px;
+  margin-top: 40px;
 }
 
 .metric-item {
-  padding: 32px 28px 32px 0;
+  padding: 24px 24px 24px 0;
   min-width: 0;
 }
 
 .metric-item + .metric-item {
-  padding-left: 32px;
+  padding-left: 28px;
   border-left: 1px solid var(--border);
 }
 
 .metric-num {
   font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
-  font-size: clamp(2.85rem, 4.4vw, 4.15rem);
+  font-size: clamp(1.9rem, 2.8vw, 2.65rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   white-space: nowrap;
   color: var(--ink);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .metric-desc {
-  font-size: 1.18rem;
-  line-height: 1.56;
+  font-size: 0.98rem;
+  line-height: 1.52;
   color: var(--ink-muted);
 }
 
 .platform-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
-  gap: 56px;
+  gap: 44px;
   align-items: center;
-  margin-top: 80px;
+  margin-top: 60px;
 }
 
 .stage-block {
-  padding: 28px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--border);
 }
 
@@ -352,41 +363,41 @@ body {
 
 .stage-num {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .stage-block h3 {
   font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
-  font-size: clamp(2.2rem, 2.9vw, 2.85rem);
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
   font-weight: 500;
-  line-height: 1.18;
-  margin-bottom: 10px;
+  line-height: 1.2;
+  margin-bottom: 8px;
   color: var(--ink);
 }
 
 .stage-block p {
-  font-size: 1.26rem;
-  line-height: 1.62;
+  font-size: 1.02rem;
+  line-height: 1.58;
   color: var(--ink-muted);
 }
 
 .boundary-line {
-  margin-top: 28px;
+  margin-top: 20px;
   font-family: var(--font-newsreader), "Newsreader", Georgia, serif;
   font-style: italic;
-  font-size: clamp(1.65rem, 2.3vw, 2.15rem);
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
   color: var(--ink);
 }
 
 .symmetry-panel {
   background: var(--paper-card);
   border: 1px solid var(--border);
-  padding: 28px;
+  padding: 22px;
 }
 
 .symmetry-top {
@@ -394,13 +405,13 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 
 .symmetry-label {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -419,11 +430,11 @@ body {
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 9px 18px;
+  padding: 7px 14px;
   cursor: pointer;
 }
 
@@ -434,17 +445,17 @@ body {
 
 #symmetry-canvas {
   width: 100%;
-  height: 250px;
+  height: 220px;
   display: block;
   background: #0D1117;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .symmetry-caption {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 1.08rem;
+  font-size: 0.92rem;
   color: var(--ink-muted);
 }
 
@@ -459,14 +470,14 @@ body {
   z-index: 2;
   background-color: #0B0B0A;
   color: #EAE7DF;
-  padding: 64px 24px 44px;
+  padding: 52px 24px 36px;
   border-top: 1px solid #1F1F1D;
   overflow: hidden;
 }
 
 .footer-inner {
-  max-width: 1380px;
-  width: 94%;
+  max-width: 1280px;
+  width: 92%;
   margin: 0 auto;
 }
 
@@ -476,69 +487,69 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 32px;
-  padding-bottom: 40px;
+  padding-bottom: 32px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .footer-brand img {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .footer-brand p {
-  font-size: 1.1rem;
+  font-size: 0.96rem;
   color: rgba(234, 231, 223, 0.72);
-  max-width: 440px;
-  line-height: 1.6;
+  max-width: 400px;
+  line-height: 1.55;
 }
 
 .footer-cols {
   display: flex;
   flex-wrap: wrap;
-  gap: 56px;
+  gap: 44px;
 }
 
 .footer-col h4 {
   font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(234, 231, 223, 0.56);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .footer-col a {
   display: block;
   color: #EAE7DF;
   text-decoration: none;
-  font-size: 1.12rem;
-  margin-bottom: 10px;
+  font-size: 0.96rem;
+  margin-bottom: 8px;
 }
 
 .footer-bottom {
-  padding-top: 24px;
+  padding-top: 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  font-size: 1rem;
+  font-size: 0.88rem;
   color: rgba(234, 231, 223, 0.56);
 }
 
 @media (max-width: 860px) {
   .hero-header {
-    padding: 18px 20px;
+    padding: 16px 20px;
   }
 
   .brand-logo,
   .footer-brand img {
-    height: 88px;
-    transform: scale(1.45);
+    height: 64px;
+    transform: scale(1.18);
   }
 
   .container {
-    width: 95%;
-    padding: 64px 12px;
+    width: 94%;
+    padding: 52px 12px;
   }
 
   .metrics-strip {
@@ -553,19 +564,19 @@ body {
 
   .platform-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
   }
 
   .site-footer {
-    padding: 48px 16px 34px;
+    padding: 40px 16px 28px;
   }
 }
 
 @media (max-width: 520px) {
   .brand-logo,
   .footer-brand img {
-    height: 76px;
-    transform: scale(1.35);
+    height: 56px;
+    transform: scale(1.12);
   }
 
   .waitlist-form {
